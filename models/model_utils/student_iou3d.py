@@ -31,9 +31,8 @@ def iou3d_axis_aligned(boxes1: torch.Tensor, boxes2: torch.Tensor) -> torch.Tens
     boxes: (..., 6) in xyzxyz
     Returns tensor with broadcasted shape of pairwise IoUs.
     """
-    # Ensure shapes are compatible for broadcasting
-    b1 = boxes1.unsqueeze(-2)  # (..., 1, 6)
-    b2 = boxes2.unsqueeze(-3)  # (..., 1, 6) -> aligned to pairwise
+    b1 = boxes1.unsqueeze(-2)
+    b2 = boxes2.unsqueeze(-3)
 
     x1 = torch.maximum(b1[..., 0], b2[..., 0])
     y1 = torch.maximum(b1[..., 1], b2[..., 1])
@@ -47,12 +46,8 @@ def iou3d_axis_aligned(boxes1: torch.Tensor, boxes2: torch.Tensor) -> torch.Tens
     inter_d = (z2 - z1).clamp(min=0)
     inter = inter_w * inter_h * inter_d
 
-    vol1 = (b1[..., 3] - b1[..., 0]).clamp(min=0) * (
-        (b1[..., 4] - b1[..., 1]).clamp(min=0)
-    ) * (b1[..., 5] - b1[..., 2]).clamp(min=0)
-    vol2 = (b2[..., 3] - b2[..., 0]).clamp(min=0) * (
-        (b2[..., 4] - b2[..., 1]).clamp(min=0)
-    ) * (b2[..., 5] - b2[..., 2]).clamp(min=0)
+    vol1 = (b1[..., 3] - b1[..., 0]).clamp(min=0) * (b1[..., 4] - b1[..., 1]).clamp(min=0) * (b1[..., 5] - b1[..., 2]).clamp(min=0)
+    vol2 = (b2[..., 3] - b2[..., 0]).clamp(min=0) * (b2[..., 4] - b2[..., 1]).clamp(min=0) * (b2[..., 5] - b2[..., 2]).clamp(min=0)
     union = vol1 + vol2 - inter + 1e-9
     return inter / union
 

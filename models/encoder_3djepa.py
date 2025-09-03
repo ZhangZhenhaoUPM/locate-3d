@@ -10,10 +10,17 @@ from logging import getLogger
 import torch
 import torch.nn as nn
 from packaging import version
-from pytorch3d.renderer.implicit.harmonic_embedding import HarmonicEmbedding
+try:
+    from pytorch3d.renderer.implicit.harmonic_embedding import HarmonicEmbedding  # type: ignore
+except Exception:  # pragma: no cover
+    from models.model_utils.student_harmonic import HarmonicEmbedding
 
 from models.point_transformer_v3 import PointTransformerV3
-import spconv.pytorch as spconv
+# spconv is optional in our path; avoid hard dependency at import time
+try:  # pragma: no cover
+    import spconv.pytorch as spconv  # noqa: F401
+except Exception:
+    spconv = None
 from functools import partial
 from huggingface_hub import PyTorchModelHubMixin
 

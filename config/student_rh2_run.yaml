@@ -1,0 +1,11 @@
+dataset: rh2
+rh2_db: rh2/rh.db
+rh2_root: rh2_files
+rh2_homes: [alma]
+rh2_rooms_per_home: 1
+
+# training
+epochs: 1
+lr: 1.0e-4
+logit_temperature: 2.0
+

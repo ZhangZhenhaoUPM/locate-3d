@@ -1,0 +1,10 @@
+rh2_db: rh2/rh.db
+rh2_root: rh2_files
+homes: [alma]
+rooms_per_home: 1
+cache_path: cache
+max_points: 50000
+clip_dim: 768
+dino_dim: 768
+camera_cfg: locate-3d/config/student_rh2_camera.yaml
+

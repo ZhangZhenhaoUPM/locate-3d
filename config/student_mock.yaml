@@ -1,0 +1,22 @@
+encoder:
+  mock: true
+  mock_num_points: 256
+  input_feat_dim: 1536   # unused in mock
+  embed_dim: 256         # unused in mock
+  rgb_proj_dim: 256      # unused in mock
+  num_rgb_harmonic_functions: 16
+  ptv3_args: {}
+
+decoder:
+  d_model: 256
+  input_feat_dim: 256
+  num_queries: 64
+  num_decoder_layers: 2
+  transformer_n_heads: 8
+  transformer_dim_feedforward: 1024
+  transformer_dropout: 0.1
+  transformer_max_drop_path: 0.0
+  transformer_use_checkpointing: false
+  freeze_text_encoder: true
+  text_encoder: mock
+

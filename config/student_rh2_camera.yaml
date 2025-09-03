@@ -1,0 +1,22 @@
+intrinsics:
+  width: 320
+  height: 240
+  fx: 286.441384
+  fy: 271.36999
+  cx: 157.3245865
+  cy: 120.0802295
+
+extrinsics:
+  # Units: meters for translation, degrees for yaw/pitch/roll.
+  # Frame: x forward, y left, z up. Rotation order: Z(yaw) -> Y(pitch) -> X(roll).
+  sarmis:
+    RGBD_1: {pose_x: 0.285, pose_y: 0.0,   pose_z: 1.045, yaw: 0.0,   pitch: 0.0, roll: 90.0}
+    RGBD_2: {pose_x: 0.271, pose_y: -0.031, pose_z: 1.045, yaw: -45.0, pitch: 0.0, roll: 90.0}
+    RGBD_3: {pose_x: 0.271, pose_y: 0.031,  pose_z: 1.045, yaw: 45.0,  pitch: 0.0, roll: 90.0}
+    RGBD_4: {pose_x: 0.24,  pose_y: -0.045, pose_z: 1.045, yaw: -90.0, pitch: 0.0, roll: 90.0}
+  others:
+    RGBD_1: {pose_x: 0.271, pose_y: -0.031, pose_z: 1.045, yaw: -45.0, pitch: 0.0, roll: 90.0}
+    RGBD_2: {pose_x: 0.24,  pose_y: -0.045, pose_z: 1.045, yaw: -90.0, pitch: 0.0, roll: 90.0}
+    RGBD_3: {pose_x: 0.271, pose_y: 0.031,  pose_z: 1.045, yaw: 45.0,  pitch: 0.0, roll: 90.0}
+    RGBD_4: {pose_x: 0.285, pose_y: 0.0,   pose_z: 1.045, yaw: 0.0,   pitch: 0.0, roll: 90.0}
+
